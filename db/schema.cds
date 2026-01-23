@@ -6,8 +6,14 @@ using {
 namespace appl.db;
 
 entity Books : cuid, managed {
-    title  : String(40);
-    author : Association to Authors;
+    title       : String(40);
+    author      : Association to Authors;
+    genre       : String(20);
+    publishedAt : Date;
+    pages       : Integer;
+    price       : Decimal(9, 2);
+    Chapters    : Composition of many Chapters
+                      on Chapters.book = $self;
 }
 
 entity Authors : cuid, managed {
@@ -16,7 +22,9 @@ entity Authors : cuid, managed {
                 on books.author = $self;
 }
 
-entity Chapters: cuid, managed {
-    pgnumber: Integer;
-    key book: Association to Books;
+entity Chapters : cuid, managed {
+    key book     : Association to Books;
+        pgnumber : Integer;
+        title    : String(50);
+        pages    : Integer;
 }

@@ -1,6 +1,3 @@
-book_ID,ID,pgnumber,createdAt,createdBy,modifiedAt,modifiedBy
-20961075-f37e-4bfe-a286-41fd65c1c9e8,47352210-7817-4097-bac4-0914a2899c22,37,2000-05-31T00:00:00.000Z,createdBy.2thpx@example.com,2022-06-25T00:00:00.000Z,modifiedBy.2thpx@example.org
-20961075-f37e-4bfe-a286-41fd65c1c9e8,4735222b-0527-43ec-919a-f6d9b0ac62b0,0,2009-07-23T00:00:00.000Z,createdBy.2thpy@example.net,2015-01-14T00:00:00.000Z,modifiedBy.2thpy@example.net
-20961075-f37e-4bfe-a286-41fd65c1c9e8,4735223d-039d-4904-8124-523ead4952d9,83,2023-06-15T00:00:00.000Z,createdBy.2thpz@example.net,2016-06-04T00:00:00.000Z,modifiedBy.2thpz@example.org
-20961075-f37e-4bfe-a286-41fd65c1c9e8,47352249-5cd6-4c3d-9742-926da5955ee2,89,2017-05-13T00:00:00.000Z,createdBy.2thq0@example.net,2017-10-14T00:00:00.000Z,modifiedBy.2thq0@example.org
-20961075-f37e-4bfe-a286-41fd65c1c9e8,47352257-9f89-4c64-baa2-99926cf9f65f,69,2014-08-15T00:00:00.000Z,createdBy.2thq1@example.org,2016-10-27T00:00:00.000Z,modifiedBy.2thq1@example.org
+book_ID,ID,pgnumber,title,pages,createdAt,createdBy,modifiedAt,modifiedBy
+27655785-56df-4692-920f-a5b33c29b48e,10900143-17f5-4ae7-bcbb-abecdc7adebd,75,title-10900143,100,2007-10-30T00:00:00.000Z,createdBy.6hmlr@example.org,2005-02-13T00:00:00.000Z,modifiedBy.6hmlr@example.com
+27655785-56df-4692-920f-a5b33c29b48e,10900144-4042-4b9d-b838-4e53c8bc8865,50,title-10900144,24,2006-02-01T00:00:00.000Z,createdBy.6hmls@example.org,2004-02-04T00:00:00.000Z,modifiedBy.6hmls@example.com

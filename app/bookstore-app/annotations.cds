@@ -1,0 +1,155 @@
+using BooksApp as service from '../../srv/service';
+annotate service.Books with @(
+    UI.FieldGroup #GeneratedGroup : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Label : '{i18n>PublishedAt}',
+                Value : publishedAt,
+            },
+            {
+                $Type : 'UI.DataField',
+                Label : '{i18n>Pages}',
+                Value : pages,
+            },
+            {
+                $Type : 'UI.DataField',
+                Label : '{i18n>Price}',
+                Value : price,
+            },
+        ],
+    },
+    UI.Facets : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID : 'GeneratedFacet1',
+            Label : '{i18n>GeneralInformation}',
+            Target : '@UI.FieldGroup#GeneratedGroup',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : '{i18n>EntryInformation}',
+            ID : 'EntryInformation',
+            Target : '@UI.FieldGroup#EntryInformation',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : '{i18n>Chapters}',
+            ID : 'i18nChapters',
+            Target : 'Chapters/@UI.LineItem#i18nChapters',
+        },
+    ],
+    UI.LineItem : [
+        {
+            $Type : 'UI.DataField',
+            Label : '{i18n>Title}',
+            Value : title,
+        },
+        {
+            $Type : 'UI.DataField',
+            Label : '{i18n>Genre}',
+            Value : genre,
+        },
+        {
+            $Type : 'UI.DataField',
+            Label : '{i18n>PublishedAt}',
+            Value : publishedAt,
+        },
+        {
+            $Type : 'UI.DataField',
+            Label : '{i18n>Pages}',
+            Value : pages,
+        },
+        {
+            $Type : 'UI.DataField',
+            Label : '{i18n>Price}',
+            Value : price,
+        },
+    ],
+    UI.SelectionFields : [
+        genre,
+        title,
+    ],
+    UI.HeaderInfo : {
+        TypeName : '{i18n>Book}',
+        TypeNamePlural : '{i18n>Books}',
+        Title : {
+            $Type : 'UI.DataField',
+            Value : title,
+        },
+        Description : {
+            $Type : 'UI.DataField',
+            Value : genre,
+        },
+        TypeImageUrl : 'sap-icon://course-book',
+    },
+    UI.FieldGroup #EntryInformation : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Value : createdAt,
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : createdBy,
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : modifiedAt,
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : modifiedBy,
+            },
+        ],
+    },
+);
+
+annotate service.Books with {
+    author @Common.ValueList : {
+        $Type : 'Common.ValueListType',
+        CollectionPath : 'Authors',
+        Parameters : [
+            {
+                $Type : 'Common.ValueListParameterInOut',
+                LocalDataProperty : author_ID,
+                ValueListProperty : 'ID',
+            },
+            {
+                $Type : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty : 'name',
+            },
+        ],
+    }
+};
+
+annotate service.Books with {
+    genre @Common.Label : '{i18n>Genre}'
+};
+
+annotate service.Books with {
+    title @Common.Label : '{i18n>Title}'
+};
+
+annotate service.Chapters with @(
+    UI.LineItem #i18nChapters : [
+        {
+            $Type : 'UI.DataField',
+            Value : book.Chapters.title,
+            Label : '{i18n>Title}',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : book.Chapters.pages,
+            Label : '{i18n>Pages}',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : book.Chapters.pgnumber,
+            Label : '{i18n>PageNumbers}',
+        },
+    ]
+);
+
