@@ -1,0 +1,4 @@
+BookStatusCode,Criticality,display_text
+L,3,Low Stock
+A,2,Available
+U,1,Unavailable

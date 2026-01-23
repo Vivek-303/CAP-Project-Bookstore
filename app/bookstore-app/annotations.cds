@@ -18,6 +18,12 @@ annotate service.Books with @(
                 Label : '{i18n>Price}',
                 Value : price,
             },
+            {
+                $Type : 'UI.DataField',
+                Value : status_BookStatusCode,
+                Criticality : status.Criticality,
+                CriticalityRepresentation : #WithIcon,
+            },
         ],
     },
     UI.Facets : [
@@ -66,10 +72,22 @@ annotate service.Books with @(
             Label : '{i18n>Price}',
             Value : price,
         },
+        {
+            $Type : 'UI.DataField',
+            Value : status_BookStatusCode,
+            Label : '{i18n>Status}',
+            Criticality : status.Criticality,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : stock,
+            Label : '{i18n>Stock}',
+        },
     ],
     UI.SelectionFields : [
         genre,
         title,
+        status_BookStatusCode,
     ],
     UI.HeaderInfo : {
         TypeName : '{i18n>Book}',
@@ -151,5 +169,41 @@ annotate service.Chapters with @(
             Label : '{i18n>PageNumbers}',
         },
     ]
+);
+
+annotate service.Books with {
+    status @(
+        Common.Text : status.display_text,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+        Common.Label : '{i18n>AvailabilityStatus}',
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'BookStatus',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : status_BookStatusCode,
+                    ValueListProperty : 'BookStatusCode',
+                },
+            ],
+            Label : 'Status Options',
+            PresentationVariantQualifier : 'vh_Books_status',
+        },
+        Common.ValueListWithFixedValues : true,
+        Common.ExternalID : status.display_text,
+    )
+};
+
+annotate service.BookStatus with @(
+    UI.PresentationVariant #vh_Books_status : {
+        $Type : 'UI.PresentationVariantType',
+        SortOrder : [
+            {
+                $Type : 'Common.SortOrderType',
+                Property : BookStatusCode,
+                Descending : false,
+            },
+        ],
+    }
 );
 
