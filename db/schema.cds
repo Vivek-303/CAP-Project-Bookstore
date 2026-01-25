@@ -9,7 +9,7 @@ namespace appl.db;
 entity Books : cuid, managed {
     title       : String(40);
     author      : Association to Authors;
-    genre       : String(20);
+    genre       : Association to Genres;
     publishedAt : Date;
     pages       : Integer;
     price       : Decimal(9, 2);
@@ -18,6 +18,11 @@ entity Books : cuid, managed {
     status      : Association to BookStatus;
     Chapters    : Composition of many Chapters
                       on Chapters.book = $self;
+}
+
+entity Genres {
+    key code        : String;
+        description : String;
 }
 
 entity BookStatus {
