@@ -97,6 +97,11 @@ annotate service.Books with @(
             Value : stock,
             Label : '{i18n>Stock}',
         },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'BooksApp.addStock',
+            Label : '{i18n>AddStock}',
+        },
     ],
     UI.SelectionFields : [
         title,
@@ -136,6 +141,23 @@ annotate service.Books with @(
             },
         ],
     },
+    UI.Identification : [
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'BooksApp.addStock',
+            Label : '{i18n>AddStock}',
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'BooksApp.changePublishDate',
+            Label : '{i18n>ChangePublishDate}',
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'BooksApp.changeStatus',
+            Label : 'changeStatus',
+        },
+    ],
 );
 
 annotate service.Books with {
