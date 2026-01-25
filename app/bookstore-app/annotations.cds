@@ -20,6 +20,11 @@ annotate service.Books with @(
             },
             {
                 $Type : 'UI.DataField',
+                Value : currency_code,
+                Label : '{i18n>Currency}',
+            },
+            {
+                $Type : 'UI.DataField',
                 Value : status_BookStatusCode,
                 Criticality : status.Criticality,
                 CriticalityRepresentation : #WithIcon,
@@ -71,6 +76,11 @@ annotate service.Books with @(
             $Type : 'UI.DataField',
             Label : '{i18n>Price}',
             Value : price,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : currency_code,
+            Label : '{i18n>Currency}',
         },
         {
             $Type : 'UI.DataField',
@@ -206,4 +216,8 @@ annotate service.BookStatus with @(
         ],
     }
 );
+
+annotate service.Books with {
+    currency @Common.ValueListWithFixedValues : true
+};
 
