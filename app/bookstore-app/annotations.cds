@@ -33,6 +33,11 @@ annotate service.Books with @(
                 Criticality : status.Criticality,
                 CriticalityRepresentation : #WithIcon,
             },
+            {
+                $Type : 'UI.DataField',
+                Value : stock,
+                Label : '{i18n>Stock}',
+            },
         ],
     },
     UI.Facets : [
@@ -102,6 +107,11 @@ annotate service.Books with @(
             Action : 'BooksApp.addStock',
             Label : '{i18n>AddStock}',
         },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'BooksApp.EntityContainer/addDiscount',
+            Label : '{i18n>10Discount}',
+        },
     ],
     UI.SelectionFields : [
         title,
@@ -155,7 +165,7 @@ annotate service.Books with @(
         {
             $Type : 'UI.DataFieldForAction',
             Action : 'BooksApp.changeStatus',
-            Label : 'changeStatus',
+            Label : '{i18n>ChangeStatus}',
         },
     ],
 );
@@ -222,8 +232,6 @@ annotate service.Chapters with @(
 
 annotate service.Books with {
     status @(
-        Common.Text : status.display_text,
-        Common.Text.@UI.TextArrangement : #TextOnly,
         Common.Label : '{i18n>AvailabilityStatus}',
         Common.ValueList : {
             $Type : 'Common.ValueListType',
@@ -235,12 +243,11 @@ annotate service.Books with {
                     ValueListProperty : 'BookStatusCode',
                 },
             ],
-            Label : 'Status Options',
             PresentationVariantQualifier : 'vh_Books_status',
         },
         Common.ValueListWithFixedValues : true,
         Common.ExternalID : status.display_text,
-    )
+        )
 };
 
 annotate service.BookStatus with @(
@@ -265,4 +272,8 @@ annotate service.GenresVH with {
         Common.Text : description,
         Common.Text.@UI.TextArrangement : #TextFirst,
 )};
+
+annotate service.BookStatus with {
+    BookStatusCode @Common.Text : display_text
+};
 
