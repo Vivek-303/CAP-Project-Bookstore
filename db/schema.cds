@@ -4,6 +4,8 @@ using {
     sap.common.Currencies
 } from '@sap/cds/common';
 
+using { Attachments } from '@cap-js/attachments';
+
 namespace appl.db;
 
 entity Books : cuid, managed {
@@ -37,6 +39,11 @@ entity BookStatus {
 
 entity Authors : cuid, managed {
     name  : String(40);
+    // filename: String;
+    // filetype: String @Core.IsMediaType;
+    // content: LargeBinary @Core.MediaType : filetype
+    //                      @Core.ContentDisposition.Filename : filename;
+    attachments: Composition of many Attachments;                     
     books : Association to many Books
                 on books.author = $self;
 }

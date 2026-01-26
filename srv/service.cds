@@ -34,3 +34,4 @@ service BooksApp {
 }
 
 annotate BooksApp.Books with @odata.draft.enabled;
+annotate BooksApp.Authors with @odata.draft.enabled;
