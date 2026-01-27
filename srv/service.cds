@@ -1,6 +1,19 @@
 using {appl.db as db} from '../db/schema';
 
 service BooksApp {
+            @(restrict: [
+        {
+            grant: [
+                'READ',
+                'WRITE'
+            ],
+            to   : 'admin'
+        },
+        {
+            grant: 'READ',
+            to   : 'read-access'
+        }
+    ])
     entity Books      as projection on db.Books
                          // Bound Actions
         actions {
@@ -25,6 +38,7 @@ service BooksApp {
 
     // Unbound Action
     @(Common.SideEffects: {TargetEntities: ['/BooksApp.EntityContainer/Books']})
+    @(requires: 'action-user')
     action addDiscount();
 
     entity Authors    as projection on db.Authors;
@@ -34,4 +48,8 @@ service BooksApp {
 }
 
 annotate BooksApp.Books with @odata.draft.enabled;
-annotate BooksApp.Authors with @odata.draft.enabled;
+
+annotate BooksApp.Authors with @(
+    odata.draft.enabled,
+    requires: 'admin'
+);

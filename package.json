@@ -8,6 +8,27 @@
     "@sap/cds-common-content": "^3.1.0",
     "express": "^4"
   },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": {
+            "password": "123",
+            "roles": [
+              "admin"
+            ]
+          },
+          "bob": {
+            "password": "321",
+            "roles": [
+              "action-user","read-access"
+            ]
+          }
+        }
+      }
+    }
+  },
   "devDependencies": {
     "@cap-js/cds-typer": ">=0.1",
     "@cap-js/sqlite": "^2",
